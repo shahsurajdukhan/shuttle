@@ -4,12 +4,18 @@ import (
 	"fmt"
 	"net/http"
 
+	"go.uber.org/zap"
+
 	"github.com/shahsurajdukhan/shuttle/internal/routes"
 	"github.com/shahsurajdukhan/shuttle/internal/config"
+	"github.com/shahsurajdukhan/shuttle/internal/logger"
 
 )
 
 func Start() {
+
+	logger.Init()
+	defer logger.Log.Sync()
 
 	config.LoadEnv()
 
@@ -18,8 +24,8 @@ func Start() {
 	routes.RegisterRoutes()
 
 	fmt.Println("===================================")
-	fmt.Println("🚖 Shuttle Server Started")
-	fmt.Println("Listening on " + config.GetEnv("PORT"))
+	logger.Log.Info("🚖 Shuttle Server Started")
+	logger.Log.Info("Listening on port" , zap.String("port" , port))
 	fmt.Println("===================================")
 
 	err := http.ListenAndServe(":"+port, nil)

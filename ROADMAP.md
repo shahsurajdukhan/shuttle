@@ -2,9 +2,9 @@
 
 ## Phase 1
 - [x] Project Initialization
-- [ ] HTTP Server
-- [ ] Configuration
-- [ ] Environment Variables
+- [x] HTTP Server
+- [x] Configuration
+- [x] Environment Variables
 - [ ] PostgreSQL
 - [ ] Router
 - [ ] Health Check API
