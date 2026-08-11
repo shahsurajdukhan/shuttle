@@ -1,7 +1,7 @@
 package main
 
-import "github.com/shahsurajdukhan/shuttle/internal/server"
+import "github.com/shahsurajdukhan/shuttle/internal/app"
 
 func main() {
-	server.Start()
+	app.Run()
 }
